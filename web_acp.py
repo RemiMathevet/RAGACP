@@ -14,6 +14,7 @@ from flask import Flask, Response, abort, jsonify, redirect, request, send_file,
 import markdown
 import recherche
 import ask_anapath
+import mcp_acp
 
 ROOT = Path(__file__).resolve().parent
 USER, PASS = os.environ["ACP_USER"], os.environ["ACP_PASS"]       # pas de défaut : rien de secret dans le code
@@ -53,7 +54,7 @@ AVERT = ("<p class='r m' role=note><b>Outil documentaire, pas un avis diagnostiq
 @app.before_request
 def auth():
     # formulaire + cookie de session (l'auth HTTP basique ne permet pas de se déconnecter : le navigateur la garde)
-    if request.endpoint in ("connexion", "static", "telecharger") or session.get("ok"):
+    if request.endpoint in ("connexion", "static", "telecharger", "mcp") or session.get("ok"):
         return None
     if request.path.startswith("/api/"):
         return jsonify({"error": "Session expirée : reconnecte-toi."}), 401
@@ -128,6 +129,12 @@ def telecharger(jeton):
         abort(404)
     print(f"téléchargement {f.name} -> {ip}", flush=True)
     return send_file(f, as_attachment=True, download_name=f.name, max_age=0)
+
+
+@app.route("/mcp", methods=["GET", "POST", "DELETE"])
+def mcp():
+    """Porte MCP en lecture seule, à cette machine seulement, avec un jeton (mcp_acp.py). Jamais de cookie de session ici."""
+    return mcp_acp.repondre(request, verrou)
 
 
 @app.get("/deconnexion")

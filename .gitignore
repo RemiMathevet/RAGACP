@@ -28,6 +28,8 @@
 !/pplx_anapath.py
 !/acp_paquet.py
 !/acp_tokens.py
+!/mcp_acp.py
+!/test_mcp.py
 !/tests_rag.tsv
 !/bench_acp.tsv
 !/vendor/

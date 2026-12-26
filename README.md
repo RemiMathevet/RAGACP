@@ -41,6 +41,10 @@ ACP_LLM=albert python web_acp.py                                                
 LLM : `ACP_LLM=albert` (API Albert : clé dans `~/.config/albert.key`), ou un serveur local compatible.
 `vendor/` : deux modules d'un projet voisin (découpage, stockage, pages), copiés tels quels.
 
+## Porte MCP
+
+`mcp_acp.py`, servi par `web_acp.py` sur `/mcp` : un assistant ou un autre logiciel du service cherche dans la base et reçoit des passages avec livre, chapitre et page. Un seul outil, `chercher_passages`, en lecture seule, sans modèle de langue. La porte ne répond qu'à la machine elle-même (`ACP_MCP_HOTES`), avec un jeton (`python acp_tokens.py mcp --note "…"`, révocable), 500 recherches par jour et par jeton. Les passages viennent de livres sous droits : ils ne doivent pas quitter le service. Essai : `python test_mcp.py`.
+
 ## Licence
 
 Code : MIT. Données : non incluses ; Libre Pathology reste sous CC BY-NC-SA 4.0.
